@@ -12,13 +12,11 @@ The website for [Reflex](https://github.com/ReflexNextgen/Reflex-Nextgen-1.8.8),
 | `js/main.js` | SS Slider and the slider |
 | `img/panorama/` | 6 Pano sides |
 | `img/screens/` | Screenshots of the client |
-| `game/reflex001.html` | The game  (What Play opens) |
+| `game/` | The first build, the rest are in `Builds-1` and `Builds-2` |
 
 ## Updating the game
 
-1. Build the offline download from the [client repo](https://github.com/ReflexNextgen/Reflex-Nextgen-1.8.8).
-2. Put it in `game/`.
-3. If the name changed, change the Play link in `index.html`.
+Every commit to the [client repo](https://github.com/ReflexNextgen/Reflex-Nextgen-1.8.8) gets built and added to [Builds-1](https://github.com/ReflexNextgen/Builds-1) or [Builds-2](https://github.com/ReflexNextgen/Builds-2) by itself. The website reads the list from both, and Play opens the newest one. Each repo keeps its newest 60.
 
 ## Links
 

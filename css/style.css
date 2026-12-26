@@ -28,7 +28,26 @@ nav img{width:34px;height:34px}
 .title{place-self:center;width:min(460px,100%);text-align:center}
 .title img{width:clamp(120px,17vw,168px);display:block;margin:0 auto -4px;animation:drop 1.3s cubic-bezier(.2,.8,.2,1) both}
 .title{padding-bottom:5vh}
-#play{width:min(320px,100%);min-height:64px;margin:26px auto 0;font-size:22px;animation:in .9s .55s both}
+#start{position:relative;z-index:2;width:min(360px,100%);margin:26px auto 0;animation:in .9s .55s both}
+.pair{display:flex}
+#play{flex:1;min-height:76px;flex-direction:column;gap:1px;font-size:24px;line-height:1.25}
+#play b,#play i{font-weight:400;font-style:normal}
+#picked{display:flex;align-items:center;gap:6px;color:var(--quiet);font-size:15px;white-space:nowrap}
+#picked[hidden]{display:none}
+#picked img{width:18px;height:18px;margin:0;animation:none}
+#play:not(:has(+[hidden])){border-radius:7px 0 0 7px;padding:0 12px}
+#more{width:60px;padding:0;border-radius:0 7px 7px 0;box-shadow:inset 1px 0 #ffffff40}
+#more[hidden]{display:none}
+#more svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .35s}
+#start.open #more svg{rotate:180deg}
+#builds{position:absolute;top:calc(100% + 6px);left:0;right:0;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+#start.open #builds{grid-template-rows:1fr;opacity:1}
+#builds>div{overflow:hidden;border-radius:7px;background:#2b3852e6}
+#builds ul{list-style:none;margin:0;padding:6px;max-height:min(232px,26svh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff60 transparent}
+#builds button{width:100%;background:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;padding:9px 10px;border-radius:5px;text-align:left;font-size:16px;transition:background .2s}
+#builds button:hover{background:var(--box)}
+#builds button[aria-pressed=true]{background:var(--hover)}
+#builds button span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--quiet);font-size:14px}
 #soon{min-height:1.6em;margin:14px auto 0}
 .hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @keyframes drop{from{transform:translateY(60px) scale(1.9)}}
