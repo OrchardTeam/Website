@@ -24,6 +24,7 @@ The website for [Reflex](https://github.com/ReflexNextgen/Reflex-Nextgen-1.8.8),
 
 - [Client code](https://github.com/ReflexNextgen/Reflex-Nextgen-1.8.8)
 - [Discord](https://dsc.gg/reflex-client)
+- [Off. Website](https://reflexnextgen.github.io/Website/)
 
 ## License
 
