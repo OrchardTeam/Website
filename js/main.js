@@ -5,7 +5,7 @@ const open = on => { start.classList.toggle("open", on); more.setAttribute("aria
 more.onclick = () => open(!start.classList.contains("open"));
 addEventListener("click", e => { if (!start.contains(e.target)) open(false); });
 addEventListener("keydown", e => { if (e.key === "Escape" && start.classList.contains("open")) { open(false); more.focus(); } });
-const places = ["game/", "https://reflexnextgen.github.io/Builds-1/", "https://reflexnextgen.github.io/Builds-2/"];
+const places = ["game/", "https://orchardteam.github.io/Builds-1/", "https://orchardteam.github.io/Builds-2/"];
 const load = place => fetch(place + "builds.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : []).then(list => list.map(b => ({ ...b, link: place + b.id + ".html" }))).catch(() => []);
 Promise.all(places.map(load)).then(lists => {
     const list = lists.flat().sort((a, b) => b.time - a.time).filter((b, i, all) => all.findIndex(o => o.id === b.id) === i);
