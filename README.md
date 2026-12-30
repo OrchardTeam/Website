@@ -16,13 +16,13 @@ The website for [Reflex](https://github.com/ReflexNextgen/Reflex-Nextgen-1.8.8),
 
 ## Updating the game
 
-Every commit to the [client repo](https://github.com/ReflexNextgen/Reflex-Nextgen-1.8.8) gets built and added to [Builds-1](https://github.com/ReflexNextgen/Builds-1) or [Builds-2](https://github.com/ReflexNextgen/Builds-2) by itself. The website reads the list from both, and Play opens the newest one. Each repo keeps its newest 60.
+Every commit to the [client repo](https://github.com/OrchardTeam/Reflex-Nextgen-1.8.8) gets built and added to [Builds-1](https://github.com/OrchardTeam/Builds-1) or [Builds-2](https://github.com/OrchardTeam/Builds-2) by itself. The website reads the list from both, and Play opens the newest one. Each repo keeps its newest 60.
 
 ## Links
 
-- [Client code](https://github.com/ReflexNextgen/Reflex-Nextgen-1.8.8)
+- [Client code](https://github.com/OrchardTeam/Reflex-Nextgen-1.8.8)
 - [Discord](https://dsc.gg/reflex-client)
-- [Off. Website](https://reflexnextgen.github.io/Website/)
+- [Off. Website](https://orchardteam.github.io/Website/)
 
 ## License
 
