@@ -1,0 +1,46 @@
+name: Count Visit
+
+on:
+  repository_dispatch:
+    types: [website_visit]
+  workflow_dispatch:
+
+concurrency:
+  group: stats-counter
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  increment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Increment stats/all-time.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const file = "stats/all-time.json";
+            const raw = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
+            const current = Number.isFinite(Number(raw.allTimeVisits)) ? Number(raw.allTimeVisits) : 0;
+            const next = {
+              allTimeVisits: current + 1,
+              lastUpdated: new Date().toISOString()
+            };
+            fs.writeFileSync(file, JSON.stringify(next, null, 2) + "\n", "utf8");
+          '
+
+      - name: Commit and push to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/all-time.json
+          git diff --staged --quiet && exit 0
+          git pull --rebase origin main
+          git commit -m "chore: increment all-time visit count"
+          git push origin main
